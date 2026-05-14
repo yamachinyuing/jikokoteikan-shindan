@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自己肯定感診断 ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --c-purple: #a29bfe;
+  --c-pink: #fd79a8;
+  --c-yellow: #fdcb6e;
+  --c-mint: #55efc4;
+  --c-blue: #74b9ff;
+  --c-coral: #ff7675;
+  --bg: #faf9ff;
+  --card: #ffffff;
+  --text: #2d3436;
+  --text-muted: #636e72;
+  --border: rgba(0,0,0,0.08);
+  --radius: 18px;
+  --radius-sm: 10px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 0;
+}
+
+/* animated bg blobs */
+.bg-blobs {
+  position: fixed; inset: 0; overflow: hidden; z-index: 0; pointer-events: none;
+}
+.blob {
+  position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.18;
+  animation: float 12s ease-in-out infinite;
+}
+.blob:nth-child(1){ width:400px;height:400px;background:var(--c-purple);top:-100px;left:-100px;animation-delay:0s; }
+.blob:nth-child(2){ width:300px;height:300px;background:var(--c-pink);top:30%;right:-80px;animation-delay:-4s; }
+.blob:nth-child(3){ width:350px;height:350px;background:var(--c-yellow);bottom:-80px;left:20%;animation-delay:-8s; }
+@keyframes float {
+  0%,100%{ transform: translateY(0) scale(1); }
+  50%{ transform: translateY(-30px) scale(1.05); }
+}
+
+.container {
+  position: relative; z-index: 1;
+  max-width: 600px; margin: 0 auto; padding: 2rem 1.2rem 4rem;
+}
+
+/* HEADER */
+.site-header {
+  text-align: center; margin-bottom: 2.5rem; padding-top: 1rem;
+}
+.site-header .badge {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--c-purple), var(--c-pink));
+  color: #fff;
+  font-size: 12px; font-weight: 700;
+  padding: 4px 14px; border-radius: 99px;
+  letter-spacing: 0.05em; margin-bottom: 14px;
+}
+.site-header h1 {
+  font-size: clamp(26px, 6vw, 36px);
+  font-weight: 700; line-height: 1.3;
+  margin-bottom: 10px;
+}
+.site-header h1 span { 
+  background: linear-gradient(135deg, var(--c-purple), var(--c-pink), var(--c-yellow));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.site-header p { font-size: 15px; color: var(--text-muted); line-height: 1.7; }
+
+/* CARD */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  padding: 1.8rem;
+  margin-bottom: 1.2rem;
+}
+
+/* PROGRESS */
+.prog-wrap { margin-bottom: 1.8rem; }
+.prog-meta { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
+.prog-track { height: 8px; background: #f0eeff; border-radius: 99px; overflow: hidden; }
+.prog-fill {
+  height: 100%; border-radius: 99px;
+  background: linear-gradient(90deg, var(--c-purple), var(--c-pink), var(--c-yellow));
+  transition: width 0.5s cubic-bezier(.4,0,.2,1);
+}
+
+/* QUESTION */
+.q-num-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 700;
+  padding: 4px 12px; border-radius: 99px; margin-bottom: 12px;
+}
+.q-text {
+  font-size: clamp(16px, 4vw, 19px); font-weight: 500;
+  line-height: 1.6; margin-bottom: 1.4rem;
+}
+.opts { display: flex; flex-direction: column; gap: 10px; }
+.opt {
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  border: 2px solid #f0eeff;
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  font-size: 15px; color: var(--text);
+  cursor: pointer; text-align: left;
+  background: #fdfcff;
+  transition: all 0.18s ease;
+  display: flex; align-items: center; gap: 12px;
+}
+.opt:hover { border-color: var(--c-purple); background: #f7f5ff; transform: translateX(4px); }
+.opt.sel { border-color: var(--accent, var(--c-purple)); background: var(--accent-bg, #f0eeff); transform: translateX(4px); }
+.opt-circle {
+  width: 22px; height: 22px; border-radius: 50%;
+  border: 2px solid var(--accent, var(--c-purple));
+  flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 11px; color: #fff; transition: background 0.15s;
+}
+.opt.sel .opt-circle { background: var(--accent, var(--c-purple)); border-color: var(--accent, var(--c-purple)); }
+
+/* NAV */
+.nav { display: flex; justify-content: space-between; align-items: center; margin-top: 1.4rem; }
+.nbtn {
+  padding: 12px 24px; border-radius: var(--radius-sm);
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  font-size: 14px; font-weight: 700;
+  cursor: pointer; transition: all 0.18s;
+  border: 2px solid #e8e4ff; background: transparent; color: var(--text);
+}
+.nbtn:hover:not(:disabled) { background: #f0eeff; }
+.nbtn:disabled { opacity: 0.3; cursor: default; }
+.nbtn.go {
+  background: linear-gradient(135deg, var(--c-purple), var(--c-pink));
+  color: #fff; border: none; padding: 12px 28px;
+  box-shadow: 0 4px 15px rgba(162,155,254,0.4);
+}
+.nbtn.go:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(162,155,254,0.5); }
+
+/* INTRO SCREEN */
+.intro-emoji { font-size: 60px; text-align: center; margin-bottom: 16px; animation: bounce 2s ease-in-out infinite; }
+@keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+.intro-features { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 1.4rem 0; }
+.feat {
+  background: #faf9ff; border-radius: var(--radius-sm);
+  border: 1px solid #ede9ff; padding: 12px;
+  font-size: 13px; color: var(--text-muted); text-align: center;
+}
+.feat strong { display: block; font-size: 15px; color: var(--text); margin-bottom: 2px; }
+.start-btn {
+  width: 100%; padding: 16px;
+  background: linear-gradient(135deg, var(--c-purple), var(--c-pink));
+  color: #fff; border: none; border-radius: var(--radius-sm);
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  font-size: 17px; font-weight: 700; cursor: pointer;
+  box-shadow: 0 6px 20px rgba(162,155,254,0.4);
+  transition: all 0.2s;
+}
+.start-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(162,155,254,0.5); }
+
+/* RESULT */
+.res-hero { text-align: center; margin-bottom: 1.6rem; }
+.res-emoji { font-size: 64px; margin-bottom: 10px; animation: pop 0.5s cubic-bezier(.175,.885,.32,1.275); }
+@keyframes pop { 0%{transform:scale(0)} 100%{transform:scale(1)} }
+.res-level-badge {
+  display: inline-block; font-size: 12px; font-weight: 700;
+  padding: 5px 16px; border-radius: 99px; margin-bottom: 10px;
+}
+.res-name { font-size: 30px; font-weight: 700; margin-bottom: 6px; }
+.res-sub { font-size: 14px; color: var(--text-muted); }
+
+.score-section { margin-bottom: 1.4rem; }
+.score-header { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
+.score-track { height: 14px; background: #f0eeff; border-radius: 99px; overflow: hidden; margin-bottom: 10px; }
+.score-fill { height: 100%; border-radius: 99px; transition: width 1.2s cubic-bezier(.4,0,.2,1); }
+.score-big { text-align: center; font-size: 48px; font-weight: 700; }
+.score-big span { font-size: 20px; font-weight: 400; color: var(--text-muted); }
+
+.aspects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1.4rem; }
+.asp-card {
+  background: #faf9ff; border: 1px solid #ede9ff;
+  border-radius: var(--radius-sm); padding: 14px; text-align: center;
+}
+.asp-icon { font-size: 24px; margin-bottom: 4px; }
+.asp-name { font-size: 11px; color: var(--text-muted); margin-bottom: 8px; }
+.asp-bar-wrap { height: 5px; background: #e8e4ff; border-radius: 99px; overflow: hidden; margin-bottom: 6px; }
+.asp-bar-fill { height: 100%; border-radius: 99px; transition: width 1.2s ease; }
+.asp-pct { font-size: 16px; font-weight: 700; }
+
+.res-desc-card {
+  background: linear-gradient(135deg, #f7f5ff, #fff0f7);
+  border-radius: var(--radius-sm); border: 1px solid #ede9ff;
+  padding: 1.2rem; margin-bottom: 1.2rem;
+  font-size: 14px; line-height: 1.8; color: var(--text-muted);
+}
+
+.tips-card { border-radius: var(--radius-sm); padding: 1.2rem; margin-bottom: 1.4rem; }
+.tips-title { font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+.tip-item { display: flex; gap: 8px; font-size: 13px; color: var(--text-muted); line-height: 1.65; margin-bottom: 6px; }
+.tip-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; margin-top: 7px; }
+
+.share-section { text-align: center; margin-bottom: 1.2rem; }
+.share-label { font-size: 13px; color: var(--text-muted); margin-bottom: 10px; }
+.share-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.share-btn {
+  padding: 10px 20px; border-radius: var(--radius-sm);
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  font-size: 13px; font-weight: 700; cursor: pointer;
+  border: none; transition: all 0.18s;
+}
+.share-x { background: #000; color: #fff; }
+.share-x:hover { background: #333; }
+.share-copy { background: #f0eeff; color: #6c5ce7; }
+.share-copy:hover { background: #e0daff; }
+
+.retry-btn {
+  width: 100%; padding: 14px;
+  background: transparent; border: 2px solid #ede9ff;
+  border-radius: var(--radius-sm);
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  font-size: 15px; font-weight: 700; color: var(--text);
+  cursor: pointer; transition: all 0.18s;
+}
+.retry-btn:hover { background: #f7f5ff; border-color: var(--c-purple); }
+
+/* FOOTER */
+.site-footer {
+  text-align: center; margin-top: 3rem;
+  font-size: 12px; color: var(--text-muted); opacity: 0.6;
+}
+
+/* TRANSITIONS */
+.fade-in { animation: fadeIn 0.4s ease forwards; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+
+@media(max-width:480px){
+  .card { padding: 1.2rem; }
+  .intro-features { grid-template-columns: 1fr 1fr; }
+  .aspects-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="bg-blobs">
+  <div class="blob"></div><div class="blob"></div><div class="blob"></div>
+</div>
+
+<div class="container">
+  <header class="site-header">
+    <div class="badge">✨ メンタル診断</div>
+    <h1>あなたの<span>自己肯定感</span>、<br>診断してみよう</h1>
+    <p>10の質問に答えるだけ。<br>あなたの心のタイプがわかります。</p>
+  </header>
+
+  <!-- INTRO -->
+  <div id="intro" class="card fade-in">
+    <div class="intro-emoji">💫</div>
+    <div class="intro-features">
+      <div class="feat"><strong>10問</strong>サクッと答えるだけ</div>
+      <div class="feat"><strong>4タイプ</strong>で診断結果</div>
+      <div class="feat"><strong>4軸</strong>でスコア分析</div>
+      <div class="feat"><strong>無料</strong>何度でもOK</div>
+    </div>
+    <button class="start-btn" onclick="startQuiz()">診断スタート →</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz" style="display:none">
+    <div class="prog-wrap">
+      <div class="prog-meta">
+        <span id="prog-text">質問 1 / 10</span>
+        <span id="prog-pct">0%</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+    </div>
+    <div class="card fade-in" id="q-card">
+      <div class="q-num-badge" id="q-badge"></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="opts" id="opts"></div>
+    </div>
+    <div class="nav">
+      <button class="nbtn" id="btn-back" onclick="goBack()" disabled>← 戻る</button>
+      <button class="nbtn go" id="btn-next" onclick="goNext()" disabled>次へ →</button>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="result" style="display:none"></div>
+
+  <footer class="site-footer">
+    <p>この診断は娯楽目的です。医療的な診断ではありません。</p>
+  </footer>
+</div>
+
+<script>
+const ACCENT_COLORS=[
+  {main:'#a29bfe',bg:'#f0eeff',text:'#6c5ce7'},
+  {main:'#fd79a8',bg:'#fff0f7',text:'#d63081'},
+  {main:'#fdcb6e',bg:'#fff8e8',text:'#e17e00'},
+  {main:'#55efc4',bg:'#e8fff7',text:'#00b894'},
+  {main:'#74b9ff',bg:'#eaf4ff',text:'#0984e3'},
+  {main:'#ff7675',bg:'#fff0f0',text:'#d63031'},
+  {main:'#a29bfe',bg:'#f0eeff',text:'#6c5ce7'},
+  {main:'#fd79a8',bg:'#fff0f7',text:'#d63081'},
+  {main:'#fdcb6e',bg:'#fff8e8',text:'#e17e00'},
+  {main:'#55efc4',bg:'#e8fff7',text:'#00b894'},
+];
+
+const Qs=[
+  {text:"朝起きたとき、「今日も頑張ろう」と思える？",cat:0,opts:["よく思う","まあまあ思う","あまり思わない","ほとんど思わない"]},
+  {text:"自分の意見を人に伝えるとき、自信を持って言える？",cat:1,opts:["いつも言える","だいたい言える","少し躊躇する","なかなか言えない"]},
+  {text:"失敗したとき、どう感じることが多い？",cat:2,opts:["次に活かそうと切り替える","しばらく落ち込むが立ち直る","かなり引きずる","自分を強く責める"]},
+  {text:"他人から褒められたとき、素直に受け取れる？",cat:3,opts:["素直に嬉しい","少し照れるが嬉しい","お世辞かなと思う","信じられない気持ちになる"]},
+  {text:"自分の長所をすぐに3つ言える？",cat:0,opts:["すぐ言える","少し考えれば言える","なかなか思いつかない","全然思いつかない"]},
+  {text:"他の人と比べて落ち込むことはある？",cat:3,opts:["あまり気にしない","たまに落ち込む","よく落ち込む","常に比べてしまう"]},
+  {text:"新しいことに挑戦するとき、どう感じる？",cat:1,opts:["ワクワクする","少し不安だがやってみる","かなり不安になる","怖くて避けがち"]},
+  {text:"一人でいる時間を楽しめる？",cat:2,opts:["大好き","まあ楽しめる","少し寂しくなる","孤独で辛くなる"]},
+  {text:"「自分はこれでいい」と思えることがある？",cat:3,opts:["よくある","たまにある","あまりない","ほとんどない"]},
+  {text:"将来に対して、どんなイメージを持ってる？",cat:0,opts:["明るいイメージ","まあ大丈夫かな","少し不安","かなり不安"]},
+];
+
+const RESULTS=[
+  {name:"太陽タイプ",emoji:"☀️",level:"自己肯定感 高め",color:"#fdcb6e",colorBg:"#fff8e8",colorText:"#8a5c00",
+   desc:"自分を信じる力がしっかり育っています。失敗しても前向きに捉えられ、自分らしさを大切にできているタイプ。周りにも自然とポジティブなエネルギーを与えています。",
+   tips:["その自信を周りの人にも分けてあげよう","高い目標に挑戦する絶好のタイミング","たまに立ち止まって内省する時間も大切に"],
+   tipColor:"#fdcb6e",cond:s=>s>=75},
+  {name:"虹タイプ",emoji:"🌈",level:"自己肯定感 普通〜高め",color:"#a29bfe",colorBg:"#f0eeff",colorText:"#5649c0",
+   desc:"基本的に自分を受け入れられているけど、状況によって自信が揺らぐことも。比べて落ち込む瞬間はあるけど、ちゃんと立ち直れる力を持っています。",
+   tips:["自分の良いところをメモする習慣をつけよう","比較したら「違いがあるだけ」と言い換えてみて","小さな成功体験を積み重ねるのが鍵"],
+   tipColor:"#a29bfe",cond:s=>s>=55},
+  {name:"月タイプ",emoji:"🌙",level:"自己肯定感 低め",color:"#74b9ff",colorBg:"#eaf4ff",colorText:"#0869c4",
+   desc:"自分に厳しく、つい他人の目が気になりがち。でもそれは繊細で感受性が豊かな証拠でもあります。少しずつ「今の自分でOK」という感覚を育てていきましょう。",
+   tips:["「〜すべき」より「〜したい」を優先してみて","信頼できる人に気持ちを話してみよう","毎日1つ、自分を褒める言葉をかけてあげて"],
+   tipColor:"#74b9ff",cond:s=>s>=35},
+  {name:"種タイプ",emoji:"🌱",level:"自己肯定感 要注意",color:"#55efc4",colorBg:"#e8fff7",colorText:"#007c5e",
+   desc:"今は自分を信じることが難しい状態かもしれません。でも種はいつか芽を出します。今の自分を否定しないで。小さなことから、少しずつ自分を大切にする練習をしていきましょう。",
+   tips:["まず「今日を生きた自分」を認めることから","無理に前向きにならなくていい。感じたまま","信頼できる人や専門家に話すことも考えてみて"],
+   tipColor:"#55efc4",cond:()=>true},
+];
+
+const CAT_NAMES=["意欲・前向きさ","行動力・自信","立ち直り力","自己受容"];
+const CAT_ICONS=["🔥","💪","🔄","💙"];
+const CAT_COLORS=["#a29bfe","#fd79a8","#fdcb6e","#55efc4"];
+
+let cur=0, answers=Array(10).fill(null);
+
+function startQuiz(){
+  document.getElementById('intro').style.display='none';
+  document.getElementById('quiz').style.display='block';
+  renderQ();
+}
+
+function renderQ(){
+  const q=Qs[cur];
+  const ac=ACCENT_COLORS[cur];
+  const pct=Math.round(cur/10*100);
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('prog-text').textContent=`質問 ${cur+1} / 10`;
+  document.getElementById('prog-pct').textContent=pct+'%';
+
+  const badge=document.getElementById('q-badge');
+  badge.textContent=`Q${cur+1}`;
+  badge.style.background=ac.bg;
+  badge.style.color=ac.text;
+
+  document.getElementById('q-text').textContent=q.text;
+
+  const optsEl=document.getElementById('opts');
+  optsEl.innerHTML=q.opts.map((o,i)=>`
+    <button class="opt${answers[cur]===i?' sel':''}"
+      style="--accent:${ac.main};--accent-bg:${ac.bg}"
+      onclick="selectOpt(${i})">
+      <span class="opt-circle">${answers[cur]===i?'✓':''}</span>
+      ${o}
+    </button>`).join('');
+
+  document.getElementById('btn-back').disabled=cur===0;
+  const nb=document.getElementById('btn-next');
+  nb.disabled=answers[cur]===null;
+  nb.textContent=cur===9?'結果を見る ✨':'次へ →';
+
+  document.getElementById('q-card').classList.remove('fade-in');
+  void document.getElementById('q-card').offsetWidth;
+  document.getElementById('q-card').classList.add('fade-in');
+}
+
+function selectOpt(i){
+  answers[cur]=i;
+  renderQ();
+}
+
+function goBack(){ if(cur>0){cur--;renderQ();} }
+function goNext(){
+  if(answers[cur]===null) return;
+  if(cur<9){cur++;renderQ();}
+  else showResult();
+}
+
+function showResult(){
+  const score=answers.reduce((s,a)=>s+[3,2,1,0][a],0);
+  const pct=Math.round(score/30*100);
+  const cats=[0,1,2,3].map(c=>{
+    const qs=Qs.map((q,i)=>q.cat===c?answers[i]:null).filter(v=>v!==null);
+    return Math.round(qs.reduce((s,a)=>s+[3,2,1,0][a],0)/qs.length/3*100);
+  });
+  const res=RESULTS.find(r=>r.cond(pct));
+
+  document.getElementById('quiz').style.display='none';
+  const ra=document.getElementById('result');
+  ra.style.display='block';
+  ra.innerHTML=`
+<div class="card fade-in">
+  <div class="res-hero">
+    <div class="res-emoji">${res.emoji}</div>
+    <div class="res-level-badge" style="background:${res.colorBg};color:${res.colorText}">${res.level}</div>
+    <div class="res-name">${res.name}</div>
+    <div class="res-sub">あなたの自己肯定感タイプ</div>
+  </div>
+
+  <div class="score-section">
+    <div class="score-header"><span>自己肯定感スコア</span><span>${pct} / 100</span></div>
+    <div class="score-track">
+      <div class="score-fill" id="sfill" style="width:0%;background:${res.color}"></div>
+    </div>
+    <div class="score-big">${pct}<span> pt</span></div>
+  </div>
+
+  <div class="aspects-grid">
+    ${cats.map((v,i)=>`
+    <div class="asp-card">
+      <div class="asp-icon">${CAT_ICONS[i]}</div>
+      <div class="asp-name">${CAT_NAMES[i]}</div>
+      <div class="asp-bar-wrap"><div class="asp-bar-fill" id="asp${i}" style="width:0%;background:${CAT_COLORS[i]}"></div></div>
+      <div class="asp-pct" style="color:${CAT_COLORS[i]}">${v}%</div>
+    </div>`).join('')}
+  </div>
+
+  <div class="res-desc-card">${res.desc}</div>
+
+  <div class="tips-card" style="background:${res.colorBg};border:1px solid ${res.color}44">
+    <div class="tips-title" style="color:${res.colorText}">今日からできること 🌟</div>
+    ${res.tips.map(t=>`<div class="tip-item"><div class="tip-dot" style="background:${res.color}"></div><span>${t}</span></div>`).join('')}
+  </div>
+
+  <div class="share-section">
+    <div class="share-label">結果をシェアしよう</div>
+    <div class="share-btns">
+      <button class="share-btn share-x" onclick="shareX('${res.emoji} ${res.name}','${pct}')">X でシェア</button>
+      <button class="share-btn share-copy" onclick="copyResult('${res.emoji} ${res.name}','${pct}')">コピー</button>
+    </div>
+  </div>
+
+  <button class="retry-btn" onclick="retryQuiz()">↩ もう一度診断する</button>
+</div>`;
+
+  setTimeout(()=>{
+    document.getElementById('sfill').style.width=pct+'%';
+    cats.forEach((_,i)=>{ document.getElementById('asp'+i).style.width=cats[i]+'%'; });
+  },200);
+
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function shareX(name,score){
+  const text=`✨ 自己肯定感診断の結果\n\n${name}\n自己肯定感スコア：${score}pt\n\n#自己肯定感診断 #メンタル診断`;
+  window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(text));
+}
+
+function copyResult(name,score){
+  const text=`✨ 自己肯定感診断の結果\n${name}\nスコア：${score}pt`;
+  navigator.clipboard.writeText(text).then(()=>{
+    const btn=event.target;
+    btn.textContent='コピーしました！';
+    setTimeout(()=>btn.textContent='コピー',2000);
+  });
+}
+
+function retryQuiz(){
+  cur=0; answers=Array(10).fill(null);
+  document.getElementById('result').style.display='none';
+  document.getElementById('result').innerHTML='';
+  document.getElementById('quiz').style.display='block';
+  renderQ();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
